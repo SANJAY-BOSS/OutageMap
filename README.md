@@ -1,41 +1,45 @@
-# OutageMap – WADIR Core Engine v1
+# OutageMap
 
-A deterministic simulation prototype for Workflow-Aware Dependency Impact and Recovery (WADIR).
+Infrastructure Resilience & Dependency Analysis Platform.
 
-## Requirements
-- Python 3.11 recommended (the code uses standard language features compatible with Python 3.11+)
-- NetworkX 3.4+
-- pytest 8+
+OutageMap helps analyze infrastructure dependencies, simulate service outages, estimate business impact, and generate recovery plans.
 
-## Setup (Windows PowerShell)
-```powershell
-py -3.11 -m venv .venv
-.\.venv\Scripts\Activate.ps1
-python -m pip install --upgrade pip
-pip install -r requirements.txt
-```
+## Features
 
-If Python 3.11 is not installed, use `python -m venv .venv` with a supported Python version.
+- Infrastructure dashboard
+- Service management
+- Workflow management
+- Service dependency mapping
+- Outage simulation
+- Recovery plan generation
+- Simulation history
 
-## Run sample scenarios
-```powershell
-python main.py
-```
+## Technology Stack
 
-## Run automated tests
-```powershell
-pytest -v
-```
+### Frontend
+- React
+- TypeScript
+- Vite
 
-## Model conventions
-- Edge direction is dependency/provider -> dependent service.
-- Required dependencies: every required provider must be available.
-- Optional dependencies: provider failure degrades the dependent service; it does not make it unavailable.
-- Alternative dependencies: at least one provider in each named group must be non-unavailable.
-- The dependency graph must be a DAG; cycles are rejected.
-- Workflow service weights must sum to 1 for each workflow.
-- Workflow disruption is 0 for available, 1 for unavailable, and 0.2 for degraded services by default.
-- Recovery planning reorders the initially failed/root services. Dependent services recover automatically when their dependency conditions become satisfied.
+### Backend
+- Java Spring Boot
+- Python FastAPI
 
-## Scope and limitations
-This is a synthetic, deterministic simulation. It does not monitor real cloud services, estimate actual revenue loss, or guarantee an optimal recovery schedule. Dependency weights are stored for future extensions and are not currently used as failure probabilities. The recovery heuristic maximizes marginal reduction in the configured business impact score per estimated recovery minute among the remaining initial failures.
+### Database
+- PostgreSQL
+
+## Project Structure
+
+- `outagemap-frontend/` – React frontend
+- `outagemap-backend/` – Java Spring Boot backend
+- `api.py` – Python FastAPI application
+- `wadir.py` – Outage simulation and recovery logic
+- `tests/` – Python tests
+
+## Local Development
+
+Frontend: `http://localhost:5173`
+
+Java backend: `http://localhost:8080`
+
+Python backend: `http://127.0.0.1:8000`
